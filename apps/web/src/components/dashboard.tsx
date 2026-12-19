@@ -1,13 +1,21 @@
 "use client";
 
+import type { Layer } from "@ddos/shared";
 import dynamic from "next/dynamic";
+import { useState } from "react";
 import { ShareList } from "@/components/share-list";
 import { useSnapshot } from "@/hooks/use-snapshot";
 
 const GlobeView = dynamic(() => import("@/components/globe-view"), { ssr: false });
 
+const LAYERS: { value: Layer; label: string }[] = [
+  { value: "l3", label: "L3 network" },
+  { value: "l7", label: "L7 application" },
+];
+
 export function Dashboard() {
-  const { state, retry } = useSnapshot("l3", "1d");
+  const [layer, setLayer] = useState<Layer>("l3");
+  const { state, retry } = useSnapshot(layer, "1d");
   const snapshot = state.status === "ready" ? state.snapshot : null;
 
   return (
@@ -23,6 +31,26 @@ export function Dashboard() {
           aria-live="polite"
           className="w-full shrink-0 space-y-3 overflow-y-auto border-border p-4 md:w-72 md:border-l"
         >
+          <div role="group" aria-label="Attack layer" className="flex gap-2 text-sm">
+            {LAYERS.map(({ value, label }) => (
+              <button
+                key={value}
+                onClick={() => setLayer(value)}
+                aria-pressed={layer === value}
+                className="rounded-md border border-border px-3 py-1 aria-pressed:bg-card aria-pressed:font-semibold"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {state.status === "warming_up" && (
+            <p className="text-sm text-muted-foreground">Loading first dataset…</p>
+          )}
+          {snapshot?.stale && (
+            <p className="inline-block rounded-full border border-amber-400/50 px-3 py-1 text-xs text-amber-300">
+              Data may be outdated
+            </p>
+          )}
           {state.status === "loading" && (
             <p className="text-sm text-muted-foreground">Loading attack data…</p>
           )}
@@ -41,7 +69,6 @@ export function Dashboard() {
               <p className="text-xs text-muted-foreground">
                 Last updated{" "}
                 {new Date(snapshot.sourceUpdatedAt ?? snapshot.fetchedAt).toLocaleString()}
-                {snapshot.stale && " (stale)"}
               </p>
             </>
           )}
