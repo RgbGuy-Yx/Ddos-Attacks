@@ -1,0 +1,49 @@
+import { Injectable } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
+import type { Range } from "@ddos/shared";
+import type { Env } from "../config/env";
+import { RADAR_BASE_URL, RADAR_ENDPOINTS, radarQuery, type RadarEndpoint } from "./radar.endpoints";
+import { RadarError } from "./radar.errors";
+
+const TIMEOUT_MS = 10_000;
+
+@Injectable()
+export class RadarClient {
+  constructor(private readonly config: ConfigService<Env, true>) {}
+
+  /** Returns the parsed JSON body. Its shape is validated by the caller. */
+  async fetch(endpoint: RadarEndpoint, range: Range): Promise<unknown> {
+    const path = RADAR_ENDPOINTS[endpoint];
+    const url = new URL(`${RADAR_BASE_URL}${path}`);
+    url.search = new URLSearchParams(radarQuery(endpoint, range)).toString();
+    const token = this.config.get("CLOUDFLARE_API_TOKEN", { infer: true });
+
+    let response: Response;
+    let body: string;
+    try {
+      response = await fetch(url, {
+        headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      body = await response.text();
+    } catch (error) {
+      if (error instanceof Error && error.name === "TimeoutError") {
+        throw new RadarError("timeout", `Radar ${path} timed out after ${TIMEOUT_MS} ms`);
+      }
+      throw new RadarError("network", `Radar ${path} request failed`);
+    }
+
+    if (!response.ok) {
+      const { status } = response;
+      const kind =
+        status === 401 || status === 403 ? "auth" : status === 429 ? "rate_limit" : "http";
+      throw new RadarError(kind, `Radar ${path} returned HTTP ${status}`, status);
+    }
+
+    try {
+      return JSON.parse(body) as unknown;
+    } catch {
+      throw new RadarError("invalid_response", `Radar ${path} returned invalid JSON`);
+    }
+  }
+}
