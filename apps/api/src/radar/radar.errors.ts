@@ -1,10 +1,5 @@
 export type RadarErrorKind =
-  | "timeout"
-  | "network"
-  | "auth"
-  | "rate_limit"
-  | "http"
-  | "invalid_response";
+  "timeout" | "network" | "auth" | "rate_limit" | "http" | "invalid_response";
 
 export class RadarError extends Error {
   constructor(
