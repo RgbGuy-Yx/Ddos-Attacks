@@ -6,6 +6,7 @@ export class RadarError extends Error {
     readonly kind: RadarErrorKind,
     message: string,
     readonly status?: number,
+    readonly retryAfterMs?: number,
   ) {
     super(message);
     this.name = "RadarError";

@@ -6,6 +6,7 @@ export const RADAR_ENDPOINTS = {
   l3Pairs: "/attacks/layer3/top/attacks",
   l3Origins: "/attacks/layer3/top/locations/origin",
   l3Targets: "/attacks/layer3/top/locations/target",
+  l7Pairs: "/attacks/layer7/top/attacks",
   l7Origins: "/attacks/layer7/top/locations/origin",
   l7Targets: "/attacks/layer7/top/locations/target",
 } as const;
@@ -17,7 +18,7 @@ export const DATE_RANGE: Record<Range, "1d" | "7d"> = { "1h": "1d", "1d": "1d", 
 
 export function radarQuery(endpoint: RadarEndpoint, range: Range): Record<string, string> {
   const query: Record<string, string> = { dateRange: DATE_RANGE[range], format: "json" };
-  if (endpoint === "l3Pairs") {
+  if (endpoint === "l3Pairs" || endpoint === "l7Pairs") {
     query.limit = "50";
     query.limitPerLocation = "5";
   } else {

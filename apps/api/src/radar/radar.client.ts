@@ -7,6 +7,13 @@ import { RadarError } from "./radar.errors";
 
 const TIMEOUT_MS = 10_000;
 
+/** Retry-After is either a number of seconds or an HTTP date. */
+export function parseRetryAfter(value: string | null, now = Date.now()): number | undefined {
+  if (!value) return undefined;
+  const ms = /^\d+$/.test(value) ? Number(value) * 1000 : Date.parse(value) - now;
+  return Number.isNaN(ms) ? undefined : Math.max(ms, 0);
+}
+
 @Injectable()
 export class RadarClient {
   constructor(private readonly config: ConfigService<Env, true>) {}
@@ -37,7 +44,12 @@ export class RadarClient {
       const { status } = response;
       const kind =
         status === 401 || status === 403 ? "auth" : status === 429 ? "rate_limit" : "http";
-      throw new RadarError(kind, `Radar ${path} returned HTTP ${status}`, status);
+      throw new RadarError(
+        kind,
+        `Radar ${path} returned HTTP ${status}`,
+        status,
+        parseRetryAfter(response.headers.get("retry-after")),
+      );
     }
 
     try {
