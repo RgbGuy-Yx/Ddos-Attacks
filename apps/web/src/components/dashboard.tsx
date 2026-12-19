@@ -1,0 +1,56 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { ShareList } from "@/components/share-list";
+import { useSnapshot } from "@/hooks/use-snapshot";
+
+const GlobeView = dynamic(() => import("@/components/globe-view"), { ssr: false });
+
+export function Dashboard() {
+  const { state, retry } = useSnapshot("l3", "1d");
+  const snapshot = state.status === "ready" ? state.snapshot : null;
+
+  return (
+    <div className="flex h-dvh flex-col">
+      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+        <main className="relative min-h-64 flex-1 overflow-hidden">
+          <GlobeView pairs={snapshot?.pairs ?? []} />
+          <h1 className="pointer-events-none absolute top-4 left-4 text-lg font-semibold">
+            Live DDoS Attack Map
+          </h1>
+        </main>
+        <aside
+          aria-live="polite"
+          className="w-full shrink-0 space-y-3 overflow-y-auto border-border p-4 md:w-72 md:border-l"
+        >
+          {state.status === "loading" && (
+            <p className="text-sm text-muted-foreground">Loading attack data…</p>
+          )}
+          {state.status === "error" && (
+            <div role="alert" className="space-y-2 text-sm">
+              <p className="text-red-400">Could not load data. {state.message}.</p>
+              <button onClick={retry} className="rounded-md border border-border px-3 py-1">
+                Retry
+              </button>
+            </div>
+          )}
+          {snapshot && (
+            <>
+              <ShareList title="Top origins" items={snapshot.topOrigins} />
+              <ShareList title="Top targets" items={snapshot.topTargets} />
+              <p className="text-xs text-muted-foreground">
+                Last updated{" "}
+                {new Date(snapshot.sourceUpdatedAt ?? snapshot.fetchedAt).toLocaleString()}
+                {snapshot.stale && " (stale)"}
+              </p>
+            </>
+          )}
+        </aside>
+      </div>
+      <footer className="border-t border-border px-4 py-2 text-center text-xs text-muted-foreground">
+        Visualization based on aggregated Cloudflare Radar data. Arcs represent attack share, not
+        individual attacks.
+      </footer>
+    </div>
+  );
+}
