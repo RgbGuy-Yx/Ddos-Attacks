@@ -6,6 +6,17 @@ import { RADAR_BASE_URL, RADAR_ENDPOINTS, radarQuery, type RadarEndpoint } from 
 import { RadarError } from "./radar.errors";
 
 const TIMEOUT_MS = 10_000;
+/** Cloudflare can answer a bad token with HTTP 400, identified only by these error codes. */
+const AUTH_ERROR_CODES = new Set([6003, 9106, 9109, 10000]);
+
+function hasAuthErrorCode(body: string): boolean {
+  try {
+    const { errors } = JSON.parse(body) as { errors?: { code: number }[] };
+    return errors?.some((error) => AUTH_ERROR_CODES.has(error.code)) ?? false;
+  } catch {
+    return false;
+  }
+}
 
 /** Retry-After is either a number of seconds or an HTTP date. */
 export function parseRetryAfter(value: string | null, now = Date.now()): number | undefined {
@@ -42,8 +53,8 @@ export class RadarClient {
 
     if (!response.ok) {
       const { status } = response;
-      const kind =
-        status === 401 || status === 403 ? "auth" : status === 429 ? "rate_limit" : "http";
+      const auth = status === 401 || status === 403 || (status === 400 && hasAuthErrorCode(body));
+      const kind = auth ? "auth" : status === 429 ? "rate_limit" : "http";
       throw new RadarError(
         kind,
         `Radar ${path} returned HTTP ${status}`,

@@ -5,16 +5,14 @@ Radar returns aggregated percentages, not individual attack events.
 
 ## Status
 
-Phase 1 is in progress. The scaffold, Radar client, probe script, geo lookup, `/api/health` and the
-web page are in place. `GET /api/snapshot` and its normalizer are **not built yet**: they will be
-written from real responses captured by the probe script. Until then the web page shows an error
-state.
+Phases 1 and 2 are implemented. A background poller writes snapshots to Redis, and the API serves
+them only from Redis. It has been tested against a stand-in for Radar, not yet with real data.
 
 ## Requirements
 
-- Node.js 20.12 or newer
+- Node.js 22.12 or newer
 - pnpm 10
-- Docker (optional, for the Redis service that Phase 2 will use)
+- Redis 7. `pnpm dev` starts it with Docker, so Docker must be running.
 
 ## Cloudflare API token
 
@@ -29,20 +27,67 @@ state.
 pnpm install
 cp apps/api/.env.example apps/api/.env       # then set CLOUDFLARE_API_TOKEN
 cp apps/web/.env.example apps/web/.env.local
-pnpm --filter @ddos/api probe                # saves apps/api/fixtures/*.json
-pnpm dev                                     # web on :3000, api on :3001
+pnpm dev                                     # Redis, web on :3000, api on :3001
 ```
 
 The API exits at startup if `CLOUDFLARE_API_TOKEN` is missing.
 
+`pnpm --filter @ddos/api probe` saves raw Radar responses to `apps/api/fixtures/`. Run it once to
+confirm they match what the normalizer expects. Cloudflare's docs list no target country for L3
+attack pairs; if the real response has none, the L3 view has no arcs and the API logs
+`pair rows lack a country`.
+
 ## Environment variables
 
-| App | Variable               | Default                 | Purpose                              |
-| --- | ---------------------- | ----------------------- | ------------------------------------ |
-| api | `CLOUDFLARE_API_TOKEN` | required                | Radar access. Server-side only.      |
-| api | `PORT`                 | `3001`                  | API port                             |
-| api | `WEB_ORIGIN`           | `http://localhost:3000` | Origin allowed by CORS               |
-| web | `NEXT_PUBLIC_API_URL`  | `http://localhost:3001` | API base URL, visible to the browser |
+| App | Variable               | Default                  | Purpose                                       |
+| --- | ---------------------- | ------------------------ | --------------------------------------------- |
+| api | `CLOUDFLARE_API_TOKEN` | required                 | Radar access. Server-side only.               |
+| api | `PORT`                 | `3001`                   | API port                                      |
+| api | `WEB_ORIGIN`           | `http://localhost:3000`  | Origin allowed by CORS                        |
+| api | `REDIS_URL`            | `redis://localhost:6379` | Redis connection                              |
+| api | `POLL_INTERVAL_MS`     | `600000`                 | Time between polls (at least 5000)            |
+| api | `STALE_AFTER_MS`       | 2 x the interval         | Age after which a snapshot is stale           |
+| api | `ADMIN_TOKEN`          | unset                    | Enables admin refresh (16 characters or more) |
+| web | `NEXT_PUBLIC_API_URL`  | `http://localhost:3001`  | API base URL, visible to the browser          |
+
+## Redis
+
+`docker compose up -d redis` starts it on `127.0.0.1:6379`. To use another server, set `REDIS_URL`
+and run the two apps with `pnpm --filter @ddos/api dev` and `pnpm --filter @ddos/web dev`.
+
+| Key                                 | Content                                         |
+| ----------------------------------- | ----------------------------------------------- |
+| `snapshot:{layer}:{range}:latest`   | Current snapshot (JSON)                         |
+| `snapshot:{layer}:{range}:previous` | The one before it (JSON)                        |
+| `snapshot:{layer}:{range}:hash`     | Hash of pairs and locations, to detect changes  |
+| `poller:status`                     | Last run, success, error and failure count      |
+| `poller:lock`                       | Held while a poll runs                          |
+| `poller:cooldown`                   | Stops a second instance polling in one interval |
+
+Layers are `l3` and `l7`; polled ranges are `1d` and `7d`. The pub/sub channel `snapshot.updated`
+receives `{ layer, range, fetchedAt }` only when the data changes. Key names live in
+`apps/api/src/redis/redis.keys.ts`.
+
+The poller runs at startup if any `latest` key is missing, then every `POLL_INTERVAL_MS`.
+
+## API
+
+| Route                                 | Result                                                         |
+| ------------------------------------- | -------------------------------------------------------------- |
+| `GET /api/snapshot?layer=l3&range=1d` | Snapshot with `stale`. 503 `warming_up` before the first poll. |
+| `GET /api/health`                     | Redis state, poller status and snapshot ages                   |
+| `POST /api/admin/refresh`             | Starts a poll (202). Needs `Authorization: Bearer <token>`.    |
+
+`range=1h` returns the `1d` snapshot. Admin refresh returns 404 when `ADMIN_TOKEN` is unset.
+
+## Trying it
+
+```sh
+curl "http://localhost:3001/api/snapshot?layer=l3&range=1d"
+curl http://localhost:3001/api/health
+docker compose exec redis redis-cli --scan --pattern "snapshot:*"
+docker compose exec redis redis-cli SUBSCRIBE snapshot.updated
+```
 
 ## Scripts
 
@@ -51,12 +96,10 @@ The API exits at startup if `CLOUDFLARE_API_TOKEN` is missing.
 ## Project structure
 
 ```
-apps/api         NestJS: config, Radar client, geo lookup, probe script
+apps/api         NestJS: Radar client, poller, Redis, HTTP API, probe script
 apps/web         Next.js, Tailwind, shadcn-style components, react-globe.gl
 packages/shared  TypeScript types shared by both apps
 ```
 
 Country centroids are generated from the `world-countries` dataset with
 `node apps/api/scripts/build-centroids.cjs`.
-
-Redis is defined in `docker-compose.yml` but unused in Phase 1 (`docker compose up -d`).
