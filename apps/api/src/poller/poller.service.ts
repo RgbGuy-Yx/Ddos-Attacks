@@ -69,6 +69,7 @@ export class PollerService implements OnApplicationBootstrap, OnModuleDestroy {
   private readonly logger = new Logger(PollerService.name);
   private readonly shutdown = new AbortController();
   private current: Promise<void> = Promise.resolve();
+  private status: PollerStatus | undefined;
 
   constructor(
     @Inject(REDIS) private readonly redis: Redis,
@@ -96,8 +97,11 @@ export class PollerService implements OnApplicationBootstrap, OnModuleDestroy {
   }
 
   async getStatus(): Promise<PollerStatus> {
-    const json = await this.redis.get(POLLER_STATUS_KEY);
-    return json ? (JSON.parse(json) as PollerStatus) : EMPTY_STATUS;
+    if (!this.status) {
+      const json = await this.redis.get(POLLER_STATUS_KEY);
+      this.status = json ? (JSON.parse(json) as PollerStatus) : EMPTY_STATUS;
+    }
+    return this.status;
   }
 
   /** Claims the run and returns without waiting for it to finish. */
@@ -172,6 +176,7 @@ export class PollerService implements OnApplicationBootstrap, OnModuleDestroy {
       consecutiveFailures: failed ? previous.consecutiveFailures + 1 : 0,
       lastDurationMs: Date.now() - startedAt,
     };
+    this.status = status;
     await this.redis.set(POLLER_STATUS_KEY, JSON.stringify(status));
     this.logger.log({ msg: "poll run finished", trigger, failed: errors.length });
   }

@@ -28,7 +28,8 @@ export class HealthController {
   async check(): Promise<Health> {
     const staleAfterMs = this.config.get("STALE_AFTER_MS", { infer: true });
     try {
-      await this.redis.ping();
+      // The connection state, not a PING: health checks must not cost Redis commands.
+      if (this.redis.status !== "ready") throw new Error("Redis is down");
       const snapshots = await Promise.all(
         COMBINATIONS.map(async (combination) => {
           const fetchedAt = (await this.repository.getLatest(combination))?.fetchedAt ?? null;

@@ -28,3 +28,22 @@ export type Snapshot = {
   topTargets: LocationShare[];
   stale: boolean;
 };
+
+export type AttackEvent = {
+  id: string;
+  layer: Layer;
+  from: string;
+  to: string;
+  fromLatLng: LatLng;
+  toLatLng: LatLng;
+  /** Share relative to the strongest pair, from 0.2 to 1. */
+  intensity: number;
+  ts: number;
+};
+
+/** Payload of the `snapshot` stream message: the client should refetch this snapshot. */
+export type SnapshotNotice = {
+  layer: Layer;
+  range: Range;
+  fetchedAt: string;
+};

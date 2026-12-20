@@ -5,8 +5,8 @@ Radar returns aggregated percentages, not individual attack events.
 
 ## Status
 
-Phases 1 and 2 are implemented. A background poller writes snapshots to Redis, and the API serves
-them only from Redis. It has been tested against a stand-in for Radar, not yet with real data.
+Phases 1 to 3 are implemented. A background poller writes snapshots to Redis, the API serves them
+from memory, and the browser receives a stream of synthetic attack events. The Radar responses have been checked against the real API.
 
 ## Requirements
 
@@ -33,9 +33,8 @@ pnpm dev                                     # Redis, web on :3000, api on :3001
 The API exits at startup if `CLOUDFLARE_API_TOKEN` is missing.
 
 `pnpm --filter @ddos/api probe` saves raw Radar responses to `apps/api/fixtures/`. Run it once to
-confirm they match what the normalizer expects. Cloudflare's docs list no target country for L3
-attack pairs; if the real response has none, the L3 view has no arcs and the API logs
-`pair rows lack a country`.
+confirm they match what the normalizer expects. If pair rows ever lack a country, those arcs are
+skipped and the API logs `pair rows lack a country`.
 
 ## Environment variables
 
@@ -47,6 +46,7 @@ attack pairs; if the real response has none, the L3 view has no arcs and the API
 | api | `REDIS_URL`            | `redis://localhost:6379` | Redis connection                              |
 | api | `POLL_INTERVAL_MS`     | `600000`                 | Time between polls (at least 5000)            |
 | api | `STALE_AFTER_MS`       | 2 x the interval         | Age after which a snapshot is stale           |
+| api | `EVENTS_PER_SEC`       | `5`                      | Synthetic events per second and layer         |
 | api | `ADMIN_TOKEN`          | unset                    | Enables admin refresh (16 characters or more) |
 | web | `NEXT_PUBLIC_API_URL`  | `http://localhost:3001`  | API base URL, visible to the browser          |
 
@@ -78,7 +78,34 @@ The poller runs at startup if any `latest` key is missing, then every `POLL_INTE
 | `GET /api/health`                     | Redis state, poller status and snapshot ages                   |
 | `POST /api/admin/refresh`             | Starts a poll (202). Needs `Authorization: Bearer <token>`.    |
 
+| `GET /api/stream?layer=l3` | Server-sent events, described below |
+
 `range=1h` returns the `1d` snapshot. Admin refresh returns 404 when `ADMIN_TOKEN` is unset.
+
+## How the stream works
+
+Radar gives percentages, not events, so the API invents events that match them. The arcs are a
+simulation.
+
+- For each layer, a synthesizer picks origin and target pairs from the `1d` snapshot, in proportion
+  to their share. If L7 has no pairs, it combines the top origins and targets.
+- Gaps between events are random (a Poisson process averaging `EVENTS_PER_SEC`). Each end of an arc
+  is moved by up to 1° so that arcs do not stack.
+- When a snapshot changes, the old weights blend into the new ones over 30 seconds.
+- Events are sent every 500 ms. They stay in memory and never pass through Redis.
+
+| Message     | Data                                                                       |
+| ----------- | -------------------------------------------------------------------------- |
+| `hello`     | `{ layer }`, on connect                                                    |
+| `attacks`   | Array of `AttackEvent`                                                     |
+| `snapshot`  | `{ layer, range, fetchedAt }`: fetch the snapshot again (updated or stale) |
+| `heartbeat` | Every 15 seconds                                                           |
+
+The browser closes the stream while its tab is hidden. It assumes a single API instance.
+
+Redis is read at startup, after a reconnect and when `snapshot.updated` arrives. Snapshot, stream and
+health requests are answered from memory, so command usage does not grow with viewers. An idle
+connection may still send its own keepalive or handshake commands.
 
 ## Trying it
 

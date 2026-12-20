@@ -15,6 +15,7 @@ const envSchema = z
     REDIS_URL: z.url().default("redis://localhost:6379"),
     POLL_INTERVAL_MS: z.coerce.number().int().min(5000).default(600_000),
     STALE_AFTER_MS: optional(z.coerce.number().int().positive()),
+    EVENTS_PER_SEC: z.coerce.number().positive().max(100).default(5),
     ADMIN_TOKEN: optional(z.string().min(16, "ADMIN_TOKEN must be at least 16 characters")),
   })
   .transform((env) => ({

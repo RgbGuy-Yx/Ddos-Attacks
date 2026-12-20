@@ -40,9 +40,7 @@ export class SnapshotController {
     const parsed = querySchema.safeParse(query);
     if (!parsed.success) throw new BadRequestException("Invalid layer or range");
 
-    const snapshot = await this.repository.getLatest(parsed.data).catch(() => {
-      throw new ServiceUnavailableException({ error: "redis_unavailable" });
-    });
+    const snapshot = await this.repository.getLatest(parsed.data);
     if (!snapshot) {
       response.setHeader("Retry-After", RETRY_AFTER_SECONDS);
       throw new ServiceUnavailableException({ error: "warming_up" });

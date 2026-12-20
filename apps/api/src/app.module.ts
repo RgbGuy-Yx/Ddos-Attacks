@@ -7,6 +7,8 @@ import { HealthController } from "./health.controller";
 import { PollerModule } from "./poller/poller.module";
 import { RedisModule } from "./redis/redis.module";
 import { SnapshotController } from "./snapshot/snapshot.controller";
+import { StreamController } from "./stream/stream.controller";
+import { StreamService } from "./stream/stream.service";
 
 @Module({
   imports: [
@@ -23,6 +25,7 @@ import { SnapshotController } from "./snapshot/snapshot.controller";
     RedisModule,
     PollerModule,
   ],
-  controllers: [HealthController, SnapshotController, AdminController],
+  controllers: [HealthController, SnapshotController, AdminController, StreamController],
+  providers: [StreamService],
 })
 export class AppModule {}

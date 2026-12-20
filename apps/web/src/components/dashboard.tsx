@@ -1,9 +1,10 @@
 "use client";
 
-import type { Layer } from "@ddos/shared";
+import type { Layer, Range } from "@ddos/shared";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { ShareList } from "@/components/share-list";
+import { useAttackStream } from "@/hooks/use-attack-stream";
 import { useSnapshot } from "@/hooks/use-snapshot";
 
 const GlobeView = dynamic(() => import("@/components/globe-view"), { ssr: false });
@@ -13,16 +14,23 @@ const LAYERS: { value: Layer; label: string }[] = [
   { value: "l7", label: "L7 application" },
 ];
 
+const RANGES: { value: Range; label: string }[] = [
+  { value: "1d", label: "Last 24 hours" },
+  { value: "7d", label: "Last 7 days" },
+];
+
 export function Dashboard() {
   const [layer, setLayer] = useState<Layer>("l3");
-  const { state, retry } = useSnapshot(layer, "1d");
+  const [range, setRange] = useState<Range>("1d");
+  const { events, total, revision, reconnecting } = useAttackStream(layer, range);
+  const { state, retry } = useSnapshot(layer, range, revision);
   const snapshot = state.status === "ready" ? state.snapshot : null;
 
   return (
     <div className="flex h-dvh flex-col">
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <main className="relative min-h-64 flex-1 overflow-hidden">
-          <GlobeView pairs={snapshot?.pairs ?? []} />
+          <GlobeView events={events} />
           <h1 className="pointer-events-none absolute top-4 left-4 text-lg font-semibold">
             Live DDoS Attack Map
           </h1>
@@ -43,6 +51,23 @@ export function Dashboard() {
               </button>
             ))}
           </div>
+          <div role="group" aria-label="Time range" className="flex gap-2 text-sm">
+            {RANGES.map(({ value, label }) => (
+              <button
+                key={value}
+                onClick={() => setRange(value)}
+                aria-pressed={range === value}
+                className="rounded-md border border-border px-3 py-1 aria-pressed:bg-card aria-pressed:font-semibold"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Attacks visualized this session:{" "}
+            <span className="text-foreground tabular-nums">{total.toLocaleString()}</span>
+          </p>
+          {reconnecting && <p className="text-sm text-amber-300">Reconnecting…</p>}
           {state.status === "warming_up" && (
             <p className="text-sm text-muted-foreground">Loading first dataset…</p>
           )}
@@ -75,8 +100,8 @@ export function Dashboard() {
         </aside>
       </div>
       <footer className="border-t border-border px-4 py-2 text-center text-xs text-muted-foreground">
-        Visualization based on aggregated Cloudflare Radar data. Arcs represent attack share, not
-        individual attacks.
+        Visualization based on aggregated Cloudflare Radar data. Arcs are simulated from attack
+        shares over the last 24 hours, not individual attacks.
       </footer>
     </div>
   );

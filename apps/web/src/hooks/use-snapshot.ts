@@ -2,10 +2,8 @@
 
 import type { Layer, Range, Snapshot } from "@ddos/shared";
 import { useCallback, useEffect, useState } from "react";
+import { API_URL } from "@/lib/api";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
-/** Temporary: Phase 3 replaces polling with server-sent events. */
-const REFRESH_MS = 120_000;
 const WARMING_UP_RETRY_MS = 5_000;
 
 type State =
@@ -16,7 +14,8 @@ type State =
 
 const LOADING: State = { status: "loading" };
 
-export function useSnapshot(layer: Layer, range: Range) {
+/** Fetches again whenever `revision` changes. */
+export function useSnapshot(layer: Layer, range: Range, revision: number) {
   const key = `${layer}:${range}`;
   // The key stops one selection's data from showing under another.
   const [stored, setStored] = useState<{ key: string; state: State }>({ key, state: LOADING });
@@ -27,14 +26,13 @@ export function useSnapshot(layer: Layer, range: Range) {
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     async function load(): Promise<void> {
-      let delay = REFRESH_MS;
       try {
         const response = await fetch(`${API_URL}/api/snapshot?layer=${layer}&range=${range}`, {
           signal: controller.signal,
         });
         const body: unknown = await response.json().catch(() => null);
         if (response.status === 503 && (body as { error?: string })?.error === "warming_up") {
-          delay = WARMING_UP_RETRY_MS;
+          timer = setTimeout(() => void load(), WARMING_UP_RETRY_MS);
           setStored({ key, state: { status: "warming_up" } });
         } else if (!response.ok) {
           throw new Error(`The API returned HTTP ${response.status}`);
@@ -54,7 +52,6 @@ export function useSnapshot(layer: Layer, range: Range) {
             : { key, state: { status: "error", message } },
         );
       }
-      if (!controller.signal.aborted) timer = setTimeout(() => void load(), delay);
     }
 
     void load();
@@ -62,7 +59,7 @@ export function useSnapshot(layer: Layer, range: Range) {
       controller.abort();
       clearTimeout(timer);
     };
-  }, [key, layer, range, attempt]);
+  }, [key, layer, range, attempt, revision]);
 
   const retry = useCallback(() => {
     setStored({ key, state: LOADING });
