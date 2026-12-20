@@ -6,6 +6,8 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   { ignores: ["**/dist/**", "**/.next/**", "**/node_modules/**", "**/next-env.d.ts"] },
+  // Copied unchanged from Aceternity UI, so they are not held to this project rules.
+  { ignores: ["apps/web/src/components/globe-demo.tsx", "apps/web/src/components/ui/globe.tsx"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

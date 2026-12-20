@@ -4,3 +4,4 @@ dist
 pnpm-lock.yaml
 next-env.d.ts
 apps/api/fixtures
+apps/web/public/countries.json

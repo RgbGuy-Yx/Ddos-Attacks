@@ -1,0 +1,85 @@
+{
+  "success": true,
+  "errors": [],
+  "result": {
+    "top_0": [
+      {
+        "targetCountryAlpha2": "US",
+        "targetCountryName": "United States",
+        "value": "57.426995",
+        "rank": 1
+      },
+      {
+        "targetCountryAlpha2": "CA",
+        "targetCountryName": "Canada",
+        "value": "4.600758",
+        "rank": 2
+      },
+      {
+        "targetCountryAlpha2": "GB",
+        "targetCountryName": "United Kingdom",
+        "value": "3.438643",
+        "rank": 3
+      },
+      {
+        "targetCountryAlpha2": "CY",
+        "targetCountryName": "Cyprus",
+        "value": "3.205114",
+        "rank": 4
+      },
+      {
+        "targetCountryAlpha2": "MY",
+        "targetCountryName": "Malaysia",
+        "value": "3.107035",
+        "rank": 5
+      },
+      {
+        "targetCountryAlpha2": "IL",
+        "targetCountryName": "Israel",
+        "value": "2.673900",
+        "rank": 6
+      },
+      {
+        "targetCountryAlpha2": "FR",
+        "targetCountryName": "France",
+        "value": "2.330916",
+        "rank": 7
+      },
+      {
+        "targetCountryAlpha2": "DE",
+        "targetCountryName": "Germany",
+        "value": "2.040674",
+        "rank": 8
+      },
+      {
+        "targetCountryAlpha2": "CN",
+        "targetCountryName": "China",
+        "value": "1.994307",
+        "rank": 9
+      },
+      {
+        "targetCountryAlpha2": "HK",
+        "targetCountryName": "Hong Kong",
+        "value": "1.693832",
+        "rank": 10
+      }
+    ],
+    "meta": {
+      "dateRange": [
+        {
+          "startTime": "2026-12-19T06:00:00Z",
+          "endTime": "2026-12-20T06:00:00Z"
+        }
+      ],
+      "confidenceInfo": null,
+      "normalization": "PERCENTAGE",
+      "lastUpdated": "2026-12-20T04:30:00Z",
+      "units": [
+        {
+          "name": "*",
+          "value": "requests"
+        }
+      ]
+    }
+  }
+}

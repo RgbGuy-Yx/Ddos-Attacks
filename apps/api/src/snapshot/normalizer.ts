@@ -1,4 +1,4 @@
-import type { AttackPair, LatLng, LocationShare } from "@ddos/shared";
+import type { AttackPair, LatLng, LocationShare, TrendPoint } from "@ddos/shared";
 import { z } from "zod";
 import type { GeoService } from "../geo/geo.service";
 import { RadarError } from "../radar/radar.errors";
@@ -19,6 +19,37 @@ const responseSchema = z.object({
   }),
 });
 
+const summarySchema = z.object({
+  success: z.literal(true),
+  result: z.object({ summary_0: z.record(z.string(), z.coerce.number()) }),
+});
+
+const seriesSchema = z.object({
+  success: z.literal(true),
+  result: z.object({
+    serie_0: z.object({ timestamps: z.array(z.string()), values: z.array(z.coerce.number()) }),
+  }),
+});
+
+const invalid = () =>
+  new RadarError("invalid_response", "Radar response did not match the expected shape");
+
+export function normalizeVectors(raw: unknown): Record<string, number> {
+  const parsed = summarySchema.safeParse(raw);
+  if (!parsed.success) throw invalid();
+  return parsed.data.result.summary_0;
+}
+
+export function normalizeTrend(raw: unknown): TrendPoint[] {
+  const parsed = seriesSchema.safeParse(raw);
+  if (!parsed.success) throw invalid();
+  const { timestamps, values } = parsed.data.result.serie_0;
+  return timestamps.flatMap((ts, i) => {
+    const value = values[i];
+    return value === undefined ? [] : [{ ts, value }];
+  });
+}
+
 export type RawResponses = { pairs: unknown; origins: unknown; targets: unknown };
 
 export type Normalized = {
@@ -32,9 +63,7 @@ export type Normalized = {
 
 function parse(raw: unknown) {
   const parsed = responseSchema.safeParse(raw);
-  if (!parsed.success) {
-    throw new RadarError("invalid_response", "Radar response did not match the expected shape");
-  }
+  if (!parsed.success) throw invalid();
   return parsed.data.result;
 }
 

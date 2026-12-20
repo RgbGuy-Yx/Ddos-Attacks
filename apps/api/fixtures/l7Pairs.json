@@ -1,0 +1,425 @@
+{
+  "success": true,
+  "errors": [],
+  "result": {
+    "top_0": [
+      {
+        "originCountryAlpha2": "CN",
+        "originCountryName": "China",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "17.200877",
+        "rank": 1
+      },
+      {
+        "originCountryAlpha2": "US",
+        "originCountryName": "United States",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "6.411658",
+        "rank": 2
+      },
+      {
+        "originCountryAlpha2": "FR",
+        "originCountryName": "France",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "5.310773",
+        "rank": 3
+      },
+      {
+        "originCountryAlpha2": "DE",
+        "originCountryName": "Germany",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "4.545505",
+        "rank": 4
+      },
+      {
+        "originCountryAlpha2": "US",
+        "originCountryName": "United States",
+        "targetCountryName": "Canada",
+        "targetCountryAlpha2": "CA",
+        "value": "3.818570",
+        "rank": 5
+      },
+      {
+        "originCountryAlpha2": "NL",
+        "originCountryName": "Netherlands",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "3.635890",
+        "rank": 6
+      },
+      {
+        "originCountryAlpha2": "SG",
+        "originCountryName": "Singapore",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "3.027073",
+        "rank": 7
+      },
+      {
+        "originCountryAlpha2": "NL",
+        "originCountryName": "Netherlands",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "2.565476",
+        "rank": 8
+      },
+      {
+        "originCountryAlpha2": "US",
+        "originCountryName": "United States",
+        "targetCountryName": "France",
+        "targetCountryAlpha2": "FR",
+        "value": "2.545963",
+        "rank": 9
+      },
+      {
+        "originCountryAlpha2": "SG",
+        "originCountryName": "Singapore",
+        "targetCountryName": "Canada",
+        "targetCountryAlpha2": "CA",
+        "value": "2.449856",
+        "rank": 10
+      },
+      {
+        "originCountryAlpha2": "US",
+        "originCountryName": "United States",
+        "targetCountryName": "Israel",
+        "targetCountryAlpha2": "IL",
+        "value": "2.097604",
+        "rank": 11
+      },
+      {
+        "originCountryAlpha2": "NG",
+        "originCountryName": "Nigeria",
+        "targetCountryName": "United Kingdom",
+        "targetCountryAlpha2": "GB",
+        "value": "2.094293",
+        "rank": 12
+      },
+      {
+        "originCountryAlpha2": "ID",
+        "originCountryName": "Indonesia",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "1.953601",
+        "rank": 13
+      },
+      {
+        "originCountryAlpha2": "SG",
+        "originCountryName": "Singapore",
+        "targetCountryName": "Israel",
+        "targetCountryAlpha2": "IL",
+        "value": "1.472330",
+        "rank": 14
+      },
+      {
+        "originCountryAlpha2": "US",
+        "originCountryName": "United States",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "1.024591",
+        "rank": 15
+      },
+      {
+        "originCountryAlpha2": "FI",
+        "originCountryName": "Finland",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.972314",
+        "rank": 16
+      },
+      {
+        "originCountryAlpha2": "PL",
+        "originCountryName": "Poland",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.954488",
+        "rank": 17
+      },
+      {
+        "originCountryAlpha2": "BR",
+        "originCountryName": "Brazil",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.804520",
+        "rank": 18
+      },
+      {
+        "originCountryAlpha2": "GB",
+        "originCountryName": "United Kingdom",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.689327",
+        "rank": 20
+      },
+      {
+        "originCountryAlpha2": "NL",
+        "originCountryName": "Netherlands",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.664498",
+        "rank": 21
+      },
+      {
+        "originCountryAlpha2": "VN",
+        "originCountryName": "Vietnam",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.649237",
+        "rank": 23
+      },
+      {
+        "originCountryAlpha2": "CN",
+        "originCountryName": "China",
+        "targetCountryName": "United Kingdom",
+        "targetCountryAlpha2": "GB",
+        "value": "0.648786",
+        "rank": 24
+      },
+      {
+        "originCountryAlpha2": "DE",
+        "originCountryName": "Germany",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.648591",
+        "rank": 25
+      },
+      {
+        "originCountryAlpha2": "SG",
+        "originCountryName": "Singapore",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.638138",
+        "rank": 26
+      },
+      {
+        "originCountryAlpha2": "CO",
+        "originCountryName": "Colombia",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.626914",
+        "rank": 27
+      },
+      {
+        "originCountryAlpha2": "JP",
+        "originCountryName": "Japan",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.559870",
+        "rank": 28
+      },
+      {
+        "originCountryAlpha2": "ID",
+        "originCountryName": "Indonesia",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.537236",
+        "rank": 29
+      },
+      {
+        "originCountryAlpha2": "ID",
+        "originCountryName": "Indonesia",
+        "targetCountryName": "Indonesia",
+        "targetCountryAlpha2": "ID",
+        "value": "0.524091",
+        "rank": 30
+      },
+      {
+        "originCountryAlpha2": "MX",
+        "originCountryName": "Mexico",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.491357",
+        "rank": 31
+      },
+      {
+        "originCountryAlpha2": "BE",
+        "originCountryName": "Belgium",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.474950",
+        "rank": 32
+      },
+      {
+        "originCountryAlpha2": "HK",
+        "originCountryName": "Hong Kong",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.467603",
+        "rank": 33
+      },
+      {
+        "originCountryAlpha2": "BD",
+        "originCountryName": "Bangladesh",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.443370",
+        "rank": 34
+      },
+      {
+        "originCountryAlpha2": "PH",
+        "originCountryName": "Philippines",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.407713",
+        "rank": 37
+      },
+      {
+        "originCountryAlpha2": "SE",
+        "originCountryName": "Sweden",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.378807",
+        "rank": 38
+      },
+      {
+        "originCountryAlpha2": "GB",
+        "originCountryName": "United Kingdom",
+        "targetCountryName": "United Kingdom",
+        "targetCountryAlpha2": "GB",
+        "value": "0.371254",
+        "rank": 39
+      },
+      {
+        "originCountryAlpha2": "RU",
+        "originCountryName": "Russian Federation",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.369346",
+        "rank": 40
+      },
+      {
+        "originCountryAlpha2": "EE",
+        "originCountryName": "Estonia",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.367503",
+        "rank": 41
+      },
+      {
+        "originCountryAlpha2": "CN",
+        "originCountryName": "China",
+        "targetCountryName": "China",
+        "targetCountryAlpha2": "CN",
+        "value": "0.344428",
+        "rank": 42
+      },
+      {
+        "originCountryAlpha2": "CA",
+        "originCountryName": "Canada",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.336722",
+        "rank": 43
+      },
+      {
+        "originCountryAlpha2": "TH",
+        "originCountryName": "Thailand",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.335360",
+        "rank": 44
+      },
+      {
+        "originCountryAlpha2": "PE",
+        "originCountryName": "Peru",
+        "targetCountryName": "Peru",
+        "targetCountryAlpha2": "PE",
+        "value": "0.334098",
+        "rank": 45
+      },
+      {
+        "originCountryAlpha2": "T1",
+        "originCountryName": "T1",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.325863",
+        "rank": 46
+      },
+      {
+        "originCountryAlpha2": "VE",
+        "originCountryName": "Venezuela",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.321958",
+        "rank": 47
+      },
+      {
+        "originCountryAlpha2": "DO",
+        "originCountryName": "Dominican Republic",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.314142",
+        "rank": 48
+      },
+      {
+        "originCountryAlpha2": "AR",
+        "originCountryName": "Argentina",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.301171",
+        "rank": 50
+      },
+      {
+        "originCountryAlpha2": "IN",
+        "originCountryName": "India",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.297042",
+        "rank": 51
+      },
+      {
+        "originCountryAlpha2": "DE",
+        "originCountryName": "Germany",
+        "targetCountryName": "Israel",
+        "targetCountryAlpha2": "IL",
+        "value": "0.283937",
+        "rank": 52
+      },
+      {
+        "originCountryAlpha2": "NL",
+        "originCountryName": "Netherlands",
+        "targetCountryName": "Nepal",
+        "targetCountryAlpha2": "NP",
+        "value": "0.282814",
+        "rank": 53
+      },
+      {
+        "originCountryAlpha2": "PE",
+        "originCountryName": "Peru",
+        "targetCountryName": "Cyprus",
+        "targetCountryAlpha2": "CY",
+        "value": "0.269935",
+        "rank": 54
+      },
+      {
+        "originCountryAlpha2": "MX",
+        "originCountryName": "Mexico",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.246160",
+        "rank": 55
+      }
+    ],
+    "meta": {
+      "dateRange": [
+        {
+          "startTime": "2026-12-19T06:00:00Z",
+          "endTime": "2026-12-20T06:00:00Z"
+        }
+      ],
+      "confidenceInfo": null,
+      "normalization": "PERCENTAGE",
+      "lastUpdated": "2026-12-20T04:30:00Z",
+      "units": [
+        {
+          "name": "*",
+          "value": "requests"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "success": true,
+  "errors": [],
+  "result": {
+    "top_0": [
+      {
+        "originCountryAlpha2": "BR",
+        "originCountryName": "Brazil",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "11.700298"
+      },
+      {
+        "originCountryAlpha2": "US",
+        "originCountryName": "United States",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "6.683076"
+      },
+      {
+        "originCountryAlpha2": "US",
+        "originCountryName": "United States",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "2.416252"
+      },
+      {
+        "originCountryAlpha2": "BR",
+        "originCountryName": "Brazil",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "2.328043"
+      },
+      {
+        "originCountryAlpha2": "AR",
+        "originCountryName": "Argentina",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "2.044255"
+      },
+      {
+        "originCountryAlpha2": "CO",
+        "originCountryName": "Colombia",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "2.03823"
+      },
+      {
+        "originCountryAlpha2": "FR",
+        "originCountryName": "France",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "1.816636"
+      },
+      {
+        "originCountryAlpha2": "BD",
+        "originCountryName": "Bangladesh",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "1.475912"
+      },
+      {
+        "originCountryAlpha2": "IN",
+        "originCountryName": "India",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "1.457964"
+      },
+      {
+        "originCountryAlpha2": "RU",
+        "originCountryName": "Russian Federation",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "1.450952"
+      },
+      {
+        "originCountryAlpha2": "MX",
+        "originCountryName": "Mexico",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "1.306421"
+      },
+      {
+        "originCountryAlpha2": "RU",
+        "originCountryName": "Russian Federation",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "1.277558"
+      },
+      {
+        "originCountryAlpha2": "UA",
+        "originCountryName": "Ukraine",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "1.213036"
+      },
+      {
+        "originCountryAlpha2": "CL",
+        "originCountryName": "Chile",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "1.072852"
+      },
+      {
+        "originCountryAlpha2": "SG",
+        "originCountryName": "Singapore",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "1.021695"
+      },
+      {
+        "originCountryAlpha2": "ES",
+        "originCountryName": "Spain",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.871992"
+      },
+      {
+        "originCountryAlpha2": "HK",
+        "originCountryName": "Hong Kong",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.794942"
+      },
+      {
+        "originCountryAlpha2": "DE",
+        "originCountryName": "Germany",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.748538"
+      },
+      {
+        "originCountryAlpha2": "ZA",
+        "originCountryName": "South Africa",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.735781"
+      },
+      {
+        "originCountryAlpha2": "PL",
+        "originCountryName": "Poland",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.734217"
+      },
+      {
+        "originCountryAlpha2": "AR",
+        "originCountryName": "Argentina",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "0.721095"
+      },
+      {
+        "originCountryAlpha2": "FR",
+        "originCountryName": "France",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "0.687419"
+      },
+      {
+        "originCountryAlpha2": "TW",
+        "originCountryName": "Taiwan",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "0.685147"
+      },
+      {
+        "originCountryAlpha2": "TT",
+        "originCountryName": "Trinidad and Tobago",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.679996"
+      },
+      {
+        "originCountryAlpha2": "MY",
+        "originCountryName": "Malaysia",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.648124"
+      },
+      {
+        "originCountryAlpha2": "IN",
+        "originCountryName": "India",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "0.592746"
+      },
+      {
+        "originCountryAlpha2": "HK",
+        "originCountryName": "Hong Kong",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "0.554356"
+      },
+      {
+        "originCountryAlpha2": "AZ",
+        "originCountryName": "Azerbaijan",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.523509"
+      },
+      {
+        "originCountryAlpha2": "CL",
+        "originCountryName": "Chile",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "0.487776"
+      },
+      {
+        "originCountryAlpha2": "NP",
+        "originCountryName": "Nepal",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.458703"
+      },
+      {
+        "originCountryAlpha2": "TH",
+        "originCountryName": "Thailand",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "0.45711"
+      },
+      {
+        "originCountryAlpha2": "GB",
+        "originCountryName": "United Kingdom",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "0.456936"
+      },
+      {
+        "originCountryAlpha2": "RU",
+        "originCountryName": "Russian Federation",
+        "targetCountryName": "China",
+        "targetCountryAlpha2": "CN",
+        "value": "0.425838"
+      },
+      {
+        "originCountryAlpha2": "SG",
+        "originCountryName": "Singapore",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "0.390627"
+      },
+      {
+        "originCountryAlpha2": "TH",
+        "originCountryName": "Thailand",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.385868"
+      },
+      {
+        "originCountryAlpha2": "US",
+        "originCountryName": "United States",
+        "targetCountryName": "China",
+        "targetCountryAlpha2": "CN",
+        "value": "0.379518"
+      },
+      {
+        "originCountryAlpha2": "IT",
+        "originCountryName": "Italy",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.358767"
+      },
+      {
+        "originCountryAlpha2": "GB",
+        "originCountryName": "United Kingdom",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.352144"
+      },
+      {
+        "originCountryAlpha2": "UA",
+        "originCountryName": "Ukraine",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "0.332633"
+      },
+      {
+        "originCountryAlpha2": "CA",
+        "originCountryName": "Canada",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.331871"
+      },
+      {
+        "originCountryAlpha2": "PH",
+        "originCountryName": "Philippines",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.317122"
+      },
+      {
+        "originCountryAlpha2": "TR",
+        "originCountryName": "Turkey",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.311992"
+      },
+      {
+        "originCountryAlpha2": "MX",
+        "originCountryName": "Mexico",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "0.303601"
+      },
+      {
+        "originCountryAlpha2": "MY",
+        "originCountryName": "Malaysia",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "0.302986"
+      },
+      {
+        "originCountryAlpha2": "FR",
+        "originCountryName": "France",
+        "targetCountryName": "China",
+        "targetCountryAlpha2": "CN",
+        "value": "0.293241"
+      },
+      {
+        "originCountryAlpha2": "BR",
+        "originCountryName": "Brazil",
+        "targetCountryName": "China",
+        "targetCountryAlpha2": "CN",
+        "value": "0.288748"
+      },
+      {
+        "originCountryAlpha2": "IQ",
+        "originCountryName": "Iraq",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.281597"
+      },
+      {
+        "originCountryAlpha2": "PT",
+        "originCountryName": "Portugal",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.280846"
+      },
+      {
+        "originCountryAlpha2": "NL",
+        "originCountryName": "Netherlands",
+        "targetCountryName": "United States",
+        "targetCountryAlpha2": "US",
+        "value": "0.27979"
+      },
+      {
+        "originCountryAlpha2": "CO",
+        "originCountryName": "Colombia",
+        "targetCountryName": "Hong Kong",
+        "targetCountryAlpha2": "HK",
+        "value": "0.263121"
+      }
+    ],
+    "meta": {
+      "dateRange": [
+        {
+          "startTime": "2026-12-19T06:00:00Z",
+          "endTime": "2026-12-20T06:00:00Z"
+        }
+      ],
+      "confidenceInfo": null,
+      "normalization": "PERCENTAGE",
+      "lastUpdated": "2026-12-20T04:15:00Z",
+      "units": [
+        {
+          "name": "*",
+          "value": "bytes"
+        }
+      ]
+    }
+  }
+}

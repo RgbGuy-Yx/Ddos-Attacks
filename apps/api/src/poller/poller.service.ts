@@ -22,7 +22,7 @@ import {
   type Combination,
 } from "../redis/redis.keys";
 import { REDIS } from "../redis/redis.module";
-import { normalize } from "../snapshot/normalizer";
+import { normalize, normalizeTrend, normalizeVectors } from "../snapshot/normalizer";
 import { SnapshotRepository } from "../snapshot/snapshot.repository";
 import { snapshotHash } from "./hash";
 import { acquireLock, releaseLock } from "./lock";
@@ -57,11 +57,23 @@ const LOCK_TTL_MS = MAX_RUN_MS + 30_000;
 const CONCURRENCY = 2;
 const AUTH_MESSAGE = "invalid or missing Radar permission on the token";
 
-type Endpoints = Record<"pairs" | "origins" | "targets", RadarEndpoint>;
+type Endpoints = Record<"pairs" | "origins" | "targets" | "vectors" | "trend", RadarEndpoint>;
 
 const ENDPOINTS: Record<Combination["layer"], Endpoints> = {
-  l3: { pairs: "l3Pairs", origins: "l3Origins", targets: "l3Targets" },
-  l7: { pairs: "l7Pairs", origins: "l7Origins", targets: "l7Targets" },
+  l3: {
+    pairs: "l3Pairs",
+    origins: "l3Origins",
+    targets: "l3Targets",
+    vectors: "l3Vectors",
+    trend: "l3Trend",
+  },
+  l7: {
+    pairs: "l7Pairs",
+    origins: "l7Origins",
+    targets: "l7Targets",
+    vectors: "l7Vectors",
+    trend: "l7Trend",
+  },
 };
 
 @Injectable()
@@ -204,7 +216,26 @@ export class PollerService implements OnApplicationBootstrap, OnModuleDestroy {
         origins: await request(endpoints.origins),
         targets: await request(endpoints.targets),
       };
-      const { incompletePairs, ...data } = normalize(raw, this.geo);
+      const { incompletePairs, ...core } = normalize(raw, this.geo);
+      // Extras for the panel: a failure keeps the last values and does not fail the poll.
+      const previous = this.repository.peek(combination);
+      const extra = async <T>(
+        endpoint: RadarEndpoint,
+        parse: (body: unknown) => T,
+        fallback: T,
+      ): Promise<T> => {
+        try {
+          return parse(await request(endpoint));
+        } catch (error) {
+          this.logger.warn({ msg: "extra data failed", endpoint, error: describe(error) });
+          return fallback;
+        }
+      };
+      const data = {
+        ...core,
+        vectors: await extra(endpoints.vectors, normalizeVectors, previous?.vectors ?? {}),
+        trend: await extra(endpoints.trend, normalizeTrend, previous?.trend ?? []),
+      };
       if (incompletePairs > 0) {
         this.logger.warn({ msg: "pair rows lack a country", combination: id, incompletePairs });
       }

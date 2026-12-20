@@ -1,0 +1,85 @@
+{
+  "success": true,
+  "errors": [],
+  "result": {
+    "top_0": [
+      {
+        "targetCountryAlpha2": "US",
+        "targetCountryName": "United States",
+        "value": "71.711402",
+        "rank": 1
+      },
+      {
+        "targetCountryAlpha2": "HK",
+        "targetCountryName": "Hong Kong",
+        "value": "20.697588",
+        "rank": 2
+      },
+      {
+        "targetCountryAlpha2": "CN",
+        "targetCountryName": "China",
+        "value": "4.474336",
+        "rank": 3
+      },
+      {
+        "targetCountryAlpha2": "GB",
+        "targetCountryName": "United Kingdom",
+        "value": "0.977836",
+        "rank": 4
+      },
+      {
+        "targetCountryAlpha2": "IN",
+        "targetCountryName": "India",
+        "value": "0.752424",
+        "rank": 5
+      },
+      {
+        "targetCountryAlpha2": "DE",
+        "targetCountryName": "Germany",
+        "value": "0.560009",
+        "rank": 6
+      },
+      {
+        "targetCountryAlpha2": "TW",
+        "targetCountryName": "Taiwan",
+        "value": "0.401894",
+        "rank": 7
+      },
+      {
+        "targetCountryAlpha2": "BR",
+        "targetCountryName": "Brazil",
+        "value": "0.290704",
+        "rank": 8
+      },
+      {
+        "targetCountryAlpha2": "VN",
+        "targetCountryName": "Vietnam",
+        "value": "0.05391",
+        "rank": 9
+      },
+      {
+        "targetCountryAlpha2": "PH",
+        "targetCountryName": "Philippines",
+        "value": "0.035642",
+        "rank": 10
+      }
+    ],
+    "meta": {
+      "dateRange": [
+        {
+          "startTime": "2026-12-19T06:00:00Z",
+          "endTime": "2026-12-20T06:00:00Z"
+        }
+      ],
+      "confidenceInfo": null,
+      "normalization": "PERCENTAGE",
+      "lastUpdated": "2026-12-20T04:15:00Z",
+      "units": [
+        {
+          "name": "*",
+          "value": "bytes"
+        }
+      ]
+    }
+  }
+}

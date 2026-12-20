@@ -20,6 +20,12 @@ describe("snapshotHash", () => {
     );
   });
 
+  it("changes when vectors or the trend change", () => {
+    const base = snapshotHash(content([]));
+    expect(snapshotHash({ ...content([]), vectors: { "UDP Flood": 1 } })).not.toBe(base);
+    expect(snapshotHash({ ...content([]), trend: [{ ts: "t", value: 1 }] })).not.toBe(base);
+  });
+
   it("changes when a share changes", () => {
     expect(snapshotHash(content([place("US", 1)]))).not.toBe(
       snapshotHash(content([place("US", 2)])),

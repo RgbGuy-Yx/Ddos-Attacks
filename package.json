@@ -6,7 +6,8 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "dev": "docker compose up -d --wait redis && concurrently -k -n web,api -c cyan,magenta \"pnpm --filter @ddos/web dev\" \"pnpm --filter @ddos/api dev\"",
+    "dev": "concurrently -k -n web,api -c cyan,magenta \"pnpm --filter @ddos/web dev\" \"pnpm --filter @ddos/api dev\"",
+    "redis": "docker compose up -d --wait redis",
     "build": "pnpm -r build",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",

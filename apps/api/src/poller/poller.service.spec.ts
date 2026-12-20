@@ -30,7 +30,7 @@ describe("PollerService", () => {
   const redis: Redis = new RedisMock();
   const subscriber: Redis = new RedisMock();
   const messages: string[] = [];
-  const fetch = jest.fn<Promise<unknown>, []>();
+  const fetch = jest.fn<Promise<unknown>, [string]>();
   const config = { get: () => 600_000 } as unknown as ConfigService<Env, true>;
   const poller = new PollerService(
     redis,
@@ -113,6 +113,33 @@ describe("PollerService", () => {
       COMBINATIONS.map((c) => redis.exists(snapshotKey(c, "latest"))),
     );
     expect(stored.filter(Boolean)).toHaveLength(COMBINATIONS.length - 1);
+  });
+
+  it("stores vectors and trend, and keeps them if a later request fails", async () => {
+    const summary = { success: true, result: { summary_0: { "UDP Flood": "60.5" } } };
+    const series = {
+      success: true,
+      result: { serie_0: { timestamps: ["2026-01-01T00:00:00Z"], values: ["0.5"] } },
+    };
+    fetch.mockImplementation((endpoint: string) => {
+      if (endpoint.endsWith("Vectors")) return Promise.resolve(summary);
+      if (endpoint.endsWith("Trend")) return Promise.resolve(series);
+      return Promise.resolve(response("10"));
+    });
+    await poll();
+    const expected = {
+      vectors: { "UDP Flood": 60.5 },
+      trend: [{ ts: "2026-01-01T00:00:00Z", value: 0.5 }],
+    };
+    expect(await read("latest")).toMatchObject(expected);
+
+    // The generic response has the wrong shape for the extras.
+    fetch.mockReset().mockResolvedValue(response("20"));
+    await poll();
+    const latest = await read("latest");
+    expect(latest.pairs[0].share).toBe(20);
+    expect(latest).toMatchObject(expected);
+    expect((await poller.getStatus()).consecutiveFailures).toBe(0);
   });
 
   it("polls once per interval across instances", async () => {

@@ -1,0 +1,85 @@
+{
+  "success": true,
+  "errors": [],
+  "result": {
+    "top_0": [
+      {
+        "originCountryAlpha2": "BR",
+        "originCountryName": "Brazil",
+        "value": "18.577369",
+        "rank": 1
+      },
+      {
+        "originCountryAlpha2": "US",
+        "originCountryName": "United States",
+        "value": "16.534832",
+        "rank": 2
+      },
+      {
+        "originCountryAlpha2": "RU",
+        "originCountryName": "Russian Federation",
+        "value": "4.741485",
+        "rank": 3
+      },
+      {
+        "originCountryAlpha2": "AR",
+        "originCountryName": "Argentina",
+        "value": "4.495923",
+        "rank": 4
+      },
+      {
+        "originCountryAlpha2": "FR",
+        "originCountryName": "France",
+        "value": "3.867935",
+        "rank": 5
+      },
+      {
+        "originCountryAlpha2": "IN",
+        "originCountryName": "India",
+        "value": "3.597123",
+        "rank": 6
+      },
+      {
+        "originCountryAlpha2": "CO",
+        "originCountryName": "Colombia",
+        "value": "3.21577",
+        "rank": 7
+      },
+      {
+        "originCountryAlpha2": "UA",
+        "originCountryName": "Ukraine",
+        "value": "2.581019",
+        "rank": 8
+      },
+      {
+        "originCountryAlpha2": "HK",
+        "originCountryName": "Hong Kong",
+        "value": "2.567957",
+        "rank": 9
+      },
+      {
+        "originCountryAlpha2": "BD",
+        "originCountryName": "Bangladesh",
+        "value": "2.500561",
+        "rank": 10
+      }
+    ],
+    "meta": {
+      "dateRange": [
+        {
+          "startTime": "2026-12-19T06:00:00Z",
+          "endTime": "2026-12-20T06:00:00Z"
+        }
+      ],
+      "confidenceInfo": null,
+      "normalization": "PERCENTAGE",
+      "lastUpdated": "2026-12-20T04:15:00Z",
+      "units": [
+        {
+          "name": "*",
+          "value": "bytes"
+        }
+      ]
+    }
+  }
+}

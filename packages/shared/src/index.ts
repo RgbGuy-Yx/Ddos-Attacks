@@ -18,6 +18,8 @@ export type LocationShare = {
   latLng: LatLng;
 };
 
+export type TrendPoint = { ts: string; value: number };
+
 export type Snapshot = {
   layer: Layer;
   range: Range;
@@ -26,6 +28,10 @@ export type Snapshot = {
   pairs: AttackPair[];
   topOrigins: LocationShare[];
   topTargets: LocationShare[];
+  /** Percent by attack vector (L3) or mitigation product (L7). */
+  vectors: Record<string, number>;
+  /** Hourly traffic over the last 24 hours, relative to its peak (0 to 1). */
+  trend: TrendPoint[];
   stale: boolean;
 };
 
@@ -38,6 +44,8 @@ export type AttackEvent = {
   toLatLng: LatLng;
   /** Share relative to the strongest pair, from 0.2 to 1. */
   intensity: number;
+  /** The pair's share of attacks, in percent. */
+  share: number;
   ts: number;
 };
 

@@ -7,6 +7,7 @@ const pair = (to: string, weight: number): WeightedPair => ({
   fromLatLng: [0, 0],
   toLatLng: [1, 1],
   intensity: 1,
+  share: weight * 100,
   weight,
 });
 

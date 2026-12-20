@@ -33,7 +33,7 @@ export class Synthesizer {
     for (; this.nextAt <= now; this.nextAt += this.delay()) {
       const pair = this.fade.pick(this.nextAt);
       if (!pair) break;
-      const { from, to, fromLatLng, toLatLng, intensity } = pair;
+      const { from, to, fromLatLng, toLatLng, intensity, share } = pair;
       events.push({
         id: randomUUID(),
         layer: this.layer,
@@ -42,6 +42,7 @@ export class Synthesizer {
         fromLatLng: jitter(fromLatLng),
         toLatLng: jitter(toLatLng),
         intensity,
+        share,
         ts: Math.round(this.nextAt),
       });
     }

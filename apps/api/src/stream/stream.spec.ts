@@ -15,6 +15,8 @@ const snapshot: Snapshot = {
   pairs: [{ from: "US", to: "DE", share: 100, fromLatLng: [38, -97], toLatLng: [51, 9] }],
   topOrigins: [],
   topTargets: [],
+  vectors: {},
+  trend: [],
   stale: false,
 };
 

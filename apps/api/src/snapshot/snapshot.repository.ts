@@ -103,8 +103,10 @@ export class SnapshotRepository implements OnModuleInit, OnModuleDestroy {
     const cached = this.cache.get(id);
     // Never go back in time, and stay quiet when there is nothing new.
     if (cached && cached.fetchedAt >= snapshot.fetchedAt) return;
-    this.cache.set(id, snapshot);
-    this.updates$.next(snapshot);
+    // Snapshots stored by an earlier version lack the newer fields.
+    const complete = { ...snapshot, vectors: snapshot.vectors ?? {}, trend: snapshot.trend ?? [] };
+    this.cache.set(id, complete);
+    this.updates$.next(complete);
   }
 
   private async reload(message: string): Promise<void> {
