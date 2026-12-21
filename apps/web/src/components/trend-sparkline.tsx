@@ -22,14 +22,14 @@ export function TrendSparkline({ trend }: { trend: TrendPoint[] }) {
               <Tooltip
                 labelFormatter={time}
                 formatter={(value) => [`${Math.round(Number(value) * 100)}%`, "Of peak"]}
-                contentStyle={{ background: "var(--card)", border: "1px solid var(--border)" }}
+                contentStyle={{ background: "var(--surface-2)", border: "1px solid var(--hairline)", borderRadius: 8, fontSize: 12 }}
                 itemStyle={{ color: "var(--foreground)" }}
                 labelStyle={{ color: "var(--foreground)" }}
               />
               <Line
                 dataKey="value"
-                stroke="var(--chart)"
-                strokeWidth={2}
+                stroke="var(--accent)"
+                strokeWidth={1.5}
                 dot={false}
                 isAnimationActive={false}
               />

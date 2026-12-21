@@ -1,33 +1,23 @@
 "use client";
 
-import { Bar, BarChart, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import {
+  Bar,
+  BarChart,
+  Cell,
+  LabelList,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { Card, CardTitle } from "@/components/ui/card";
+import { readable, vectorEntries } from "@/lib/attack-vectors";
 
-const MAX_ROWS = 6;
-const ROW_HEIGHT = 28;
+const ROW_HEIGHT = 26;
 
-/** Turns codes such as BOT_MANAGEMENT into readable labels. */
-const readable = (name: string) =>
-  name.includes("_") || name === name.toUpperCase()
-    ? name
-        .split("_")
-        .map((w) => (w.length <= 4 ? w : w[0] + w.slice(1).toLowerCase()))
-        .join(" ")
-    : name;
-
-/** The largest entries, with everything else folded into "Other". */
-function toRows(vectors: Record<string, number>) {
-  const entries = Object.entries(vectors).filter(([, share]) => share > 0);
-  const named = entries
-    .filter(([name]) => name.toLowerCase() !== "other")
-    .sort((a, b) => b[1] - a[1]);
-  const top = named.slice(0, MAX_ROWS);
-  const rest = entries
-    .filter(([name]) => !top.some(([kept]) => kept === name))
-    .reduce((sum, [, share]) => sum + share, 0);
-  const rows = top.map(([name, share]) => ({ name: readable(name), share }));
-  return rest > 0 ? [...rows, { name: "Other", share: rest }] : rows;
-}
+/** Each bar wears the colour its arcs have on the globe, so the chart doubles as the key. */
+const toRows = (vectors: Record<string, number>) =>
+  vectorEntries(vectors).map(({ name, share, color }) => ({ name: readable(name), share, color }));
 
 const percent = (value: unknown) => `${Number(value).toFixed(1)}%`;
 
@@ -60,27 +50,30 @@ export function VectorChart({
               interval={0}
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
+              tick={{ fill: "var(--ink-subtle)", fontSize: 11 }}
             />
             <Tooltip
               formatter={(value) => [percent(value), "Share"]}
-              cursor={{ fill: "rgba(255,255,255,0.05)" }}
-              contentStyle={{ background: "var(--card)", border: "1px solid var(--border)" }}
+              cursor={{ fill: "rgba(255,255,255,0.03)" }}
+              contentStyle={{ background: "var(--surface-2)", border: "1px solid var(--hairline)", borderRadius: 8, fontSize: 12 }}
               itemStyle={{ color: "var(--foreground)" }}
               labelStyle={{ color: "var(--foreground)" }}
             />
             <Bar
               dataKey="share"
-              fill="var(--chart)"
-              barSize={10}
-              radius={[0, 4, 4, 0]}
+              fill="var(--accent)"
+              barSize={6}
+              radius={[0, 3, 3, 0]}
               isAnimationActive={false}
             >
+              {rows.map((row) => (
+                <Cell key={row.name} fill={row.color} />
+              ))}
               <LabelList
                 dataKey="share"
                 position="right"
                 formatter={percent}
-                fill="var(--foreground)"
+                fill="var(--ink-muted)"
                 fontSize={11}
               />
             </Bar>

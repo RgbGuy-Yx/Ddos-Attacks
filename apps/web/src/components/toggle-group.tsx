@@ -7,7 +7,7 @@ type Props<T extends string> = {
 
 export function ToggleGroup<T extends string>({ label, value, options, onChange }: Props<T>) {
   return (
-    <div role="group" aria-label={label} className="flex gap-2 text-sm">
+    <div role="group" aria-label={label} className="flex gap-5">
       {options.map((option) => (
         <button
           key={option.value}
@@ -15,7 +15,7 @@ export function ToggleGroup<T extends string>({ label, value, options, onChange 
           onClick={() => onChange(option.value)}
           aria-pressed={value === option.value}
           aria-label={`${label}: ${option.label}`}
-          className="rounded-md border border-border px-3 py-1 focus-visible:outline-2 focus-visible:outline-sky-400 aria-pressed:border-sky-500 aria-pressed:bg-card aria-pressed:font-semibold"
+          className="border-b border-transparent pb-1 text-[13px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent aria-pressed:border-accent aria-pressed:text-foreground"
         >
           {option.label}
         </button>
